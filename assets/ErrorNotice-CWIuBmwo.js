@@ -443,16 +443,16 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   padding: 0 var(--space-4) var(--space-4);
 `,En=c`
   padding: 0 0 var(--space-3);
-`,Dn=({title:e,summary:t,defaultExpanded:n=!1,expanded:r,onExpandedChange:i,children:a,variant:s=`card`,"aria-label":c,className:l,"data-testid":u})=>{let d=s===`plain`,[f,p]=hn.useState(n),m=r!==void 0,h=m?r:f,g=hn.useRef(null),_=hn.useId(),v=hn.useId(),y=()=>{let e=!h;m||p(e),i?.(e)},{buttonProps:b}=Re(c===void 0?{onPress:y}:{onPress:y,"aria-label":c},g);return(0,X.jsxs)(`div`,{className:o(_n,d&&vn,l),children:[(0,X.jsxs)(`button`,{...b,ref:g,id:v,type:`button`,className:o(yn,d&&bn),"aria-expanded":h,"aria-controls":_,"data-testid":u,children:[(0,X.jsxs)(`span`,{className:xn,children:[(0,X.jsx)(`span`,{className:Sn,"data-expanded":h,children:(0,X.jsx)(Bt,{direction:gn})}),(0,X.jsx)(`span`,{className:Cn,children:e})]}),t===void 0?null:(0,X.jsx)(`span`,{className:wn,children:t})]}),(0,X.jsx)(`section`,{id:_,"aria-labelledby":v,hidden:!h,className:o(Tn,d&&En),children:h?a:null})]})}})))()}function Z(e){return typeof e==`object`&&!!e}function kn(e){return e instanceof Error&&e.name===`AppApiError`}function An(e){return e instanceof Error&&e.name===Gn&&Array.isArray(e.issues)}function jn(e){return e===null?`unknown`:e===401||e===403?`auth`:e===404?`not_found`:e===422?`validation`:e===429?`rate_limit`:e>=500?`server`:e>=400?`client`:`unknown`}function Mn(e){return e===`rate_limit`||e===`unknown`?`warning`:`error`}function Nn(e){return!Z(e)||e instanceof Error?!1:typeof e.type==`string`||typeof e.message_key==`string`||typeof e.message==`string`||Array.isArray(e.errors)}function Pn(e){return Z(e)&&!(e instanceof Error)&&typeof e.message==`string`&&(e.stack===void 0||typeof e.stack==`string`)&&e.type===void 0&&e.message_key===void 0&&e.errors===void 0}function Fn(e,t){return{category:`client`,severity:`error`,title:e.message||t(`error-unexpected-error`),message:null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:e.stack===void 0?null:{stack:e.stack,detail:e.message},raw:e}}function In(e){if(typeof e==`string`)return e;if(Array.isArray(e))return e.filter(e=>typeof e==`string`||typeof e==`number`).join(`.`)}function Ln(e){return Array.isArray(e)?e.flatMap(e=>!Z(e)||typeof e.message!=`string`?[]:[{message:e.message,path:In(e.path),code:typeof e.code==`string`?e.code:void 0}]):[]}function Rn(e,t){if(e.code===`invalid_type`&&`expected`in e&&`received`in e)return t(`error-zod-issue.invalid_type`,{expected:String(e.expected),received:String(e.received)});if(e.code===`invalid_format`){if(`format`in e&&e.format)return t(`error-zod-issue.invalid_format`,{format:String(e.format)});if(`pattern`in e&&e.pattern)return t(`error-zod-issue.invalid_format_pattern`,{pattern:String(e.pattern)})}return e.code===`too_big`&&`maximum`in e&&`inclusive`in e?t(`error-zod-issue.too_big`,{comparator:e.inclusive?`<=`:`<`,maximum:String(e.maximum)}):e.code===`too_small`&&`minimum`in e&&`inclusive`in e?t(`error-zod-issue.too_small`,{comparator:e.inclusive?`>=`:`>`,minimum:String(e.minimum)}):e.code===`unrecognized_keys`&&`keys`in e&&Array.isArray(e.keys)?t(`error-zod-issue.unrecognized_keys`,{keys:e.keys.join(`, `)}):e.message}function zn(e){if(!Z(e))return null;let t=e.validation_error_with_cms_anchor_block_id;return Z(t)&&typeof t.block_id==`string`?t.block_id:null}function Bn(e){return Z(e)&&typeof e.title==`string`&&typeof e.message==`string`&&(e.source===void 0||typeof e.source==`string`)}function Vn(e){return Z(e)&&e.name===qn&&Array.isArray(e.errors)}function Hn(e,t){let n=typeof e.message_key==`string`||typeof e.message_key==`object`?e.message_key:null,r=typeof e.type==`string`?e.type:null,i=typeof e.message==`string`?e.message:null,a=zn(n),o=n===`rate_limited`?`rate_limit`:n===`validation_error`||n===`course_slug_already_taken`||n===`response_validation_error`||Z(n)&&`validation_error_with_cms_anchor_block_id`in n?`validation`:n===`unauthorized`||n===`chapter_not_open_yet`||n===`authentication_required_for_exam_exercise`||n===`forbidden`?`auth`:n===`not_found`?`not_found`:`client`;return{category:o,severity:Mn(o),title:i??r??t(`error-request-failed`),message:i,requestId:null,status:null,messageKey:n,type:r,code:null,retryable:o===`rate_limit`,retryAfterSeconds:null,issues:Ln(e.errors),blockId:a,technicalDetails:null,raw:e}}function Un(e,t){let n=e.status??null,r=e.kind===`abort`?`abort`:e.kind===`network`?`network`:e.kind===`parse`?`client`:jn(n),i=zn(e.messageKey);return{category:r,severity:Mn(r),title:e.message||t(`error-request-failed`),message:e.userMessage??e.detail??null,requestId:e.requestId??null,status:n,messageKey:e.messageKey??null,type:e.type??null,code:e.code??null,retryable:n===null||n>=500||n===429,retryAfterSeconds:e.retryAfterSeconds??null,issues:e.issues??[],blockId:i,technicalDetails:{detail:e.detail??null,method:e.method??null,url:e.url??null,raw:{type:e.type??null,messageKey:e.messageKey??null,code:e.code??null,message:e.userMessage??null,status:n,issues:e.issues??[],extra:e.extra??null,body:e.body,rawText:e.rawText??null}},raw:e}}function Wn(e,t){if(kn(e))return Un(e,t);if(Bn(e)){let t=Z(e.data)?e.data:null,n=typeof e.status==`number`?e.status:null,r=jn(n);return{category:r,severity:Mn(r),title:String(e.title),message:String(e.message),requestId:null,status:n,messageKey:null,type:null,code:null,retryable:n===null||n>=500||n===429,retryAfterSeconds:null,issues:[],blockId:t&&typeof t.block_id==`string`?t.block_id:null,technicalDetails:{detail:typeof e.source==`string`?e.source:null},raw:e}}if(Pn(e))return Fn(e,t);if(Nn(e))return Hn(e,t);if(Z(e)&&e.error===`too_many_requests`)return Hn({type:`rate_limit`,message_key:`rate_limited`,message:t(`error-too-many-requests`),errors:[]},t);if(Z(e)&&typeof e.error==`string`)return Hn({type:`oauth_error`,message_key:`oauth_error`,message:typeof e.error_description==`string`?e.error_description:e.error,errors:[]},t);if(Vn(e)){let n=e.errors?.[0],r=n?Wn(n,t):null;return{category:r?.category??`client`,severity:r?.severity??`error`,title:(typeof e.message==`string`?e.message:null)||t(`error-multiple-errors-occurred`),message:r?.message??null,requestId:r?.requestId??null,status:r?.status??null,messageKey:r?.messageKey??null,type:r?.type??null,code:r?.code??null,retryable:!0,retryAfterSeconds:r?.retryAfterSeconds??null,issues:r?.issues??[],blockId:r?.blockId??null,technicalDetails:{detail:`AggregateError(${String(e.errors?.length??0)})`},raw:e}}if(An(e)){let n=e.issues.map(e=>({message:Rn(e,t),path:In(e.path),code:typeof e.code==`string`?e.code:void 0}));return{category:`validation`,severity:`error`,title:t(`error-message-key.response_validation_error.title`),message:null,requestId:null,status:422,messageKey:`response_validation_error`,type:`response_validation_error`,code:null,retryable:!1,retryAfterSeconds:null,issues:n,blockId:null,technicalDetails:{raw:e.issues},raw:e}}return e instanceof Error&&e.name===Kn?{category:`abort`,severity:`info`,title:t(`error-request-cancelled`),message:e.message||null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:null,raw:e}:e instanceof Error?{category:e.message.toLowerCase().includes(Jn)?`timeout`:`client`,severity:`error`,title:e.message||t(`error-unexpected-error`),message:null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:{stack:e.stack??null,detail:e.message},raw:e}:{category:`unknown`,severity:`warning`,title:t(`error-unexpected-error`),message:typeof e==`string`?e:(()=>{try{return JSON.stringify(e)}catch{return String(e)}})(),requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:null,raw:e}}var Gn,Kn,qn,Jn;function Yn(){return(Yn=t((()=>{Gn=`ZodError`,Kn=`AbortError`,qn=`AggregateError`,Jn=`timeout`})))()}function Xn(e){return typeof e==`object`&&!!e}function Zn(e){if(typeof e==`string`)return e?{key:e}:null;if(!Xn(e))return null;if(`database_constraint`in e){let t=e.database_constraint;return Xn(t)&&typeof t.constraint==`string`?{key:t.constraint,databaseConstraint:t.constraint}:null}let[t,n]=Object.entries(e)[0]??[];return t?{key:t,translationVariables:Xn(n)?n:void 0}:null}function Qn(e,t,n,r){return e(`${t.databaseConstraint?`database-constraint-error`:`error-message-key`}.${t.databaseConstraint?t.databaseConstraint:t.key}.${n}`,{defaultValue:r,replace:t.translationVariables})}function $n(e,t){let n=e.issues.find(e=>typeof e.code==`string`)?.code;if(!n)return null;let r=t(`error-issue-code.${n}.message`,{defaultValue:``});return r.trim()===``?null:r}function er(e,t){let n=Zn(e.messageKey),r=n?Qn(t,n,`title`,e.title):e.title,i=$n(e,t);if(i)return{title:r,message:i};if(n){let e=Qn(t,n,`message`,``);if(e.trim())return{title:r,message:e}}return{title:r,message:e.message}}function tr(e){return e!==null&&e>=400&&e<500&&e!==408&&e!==429}function nr(e){return c`
+`,Dn=({title:e,summary:t,defaultExpanded:n=!1,expanded:r,onExpandedChange:i,children:a,variant:s=`card`,"aria-label":c,className:l,"data-testid":u})=>{let d=s===`plain`,[f,p]=hn.useState(n),m=r!==void 0,h=m?r:f,g=hn.useRef(null),_=hn.useId(),v=hn.useId(),y=()=>{let e=!h;m||p(e),i?.(e)},{buttonProps:b}=Re(c===void 0?{onPress:y}:{onPress:y,"aria-label":c},g);return(0,X.jsxs)(`div`,{className:o(_n,d&&vn,l),children:[(0,X.jsxs)(`button`,{...b,ref:g,id:v,type:`button`,className:o(yn,d&&bn),"aria-expanded":h,"aria-controls":_,"data-testid":u,children:[(0,X.jsxs)(`span`,{className:xn,children:[(0,X.jsx)(`span`,{className:Sn,"data-expanded":h,children:(0,X.jsx)(Bt,{direction:gn})}),(0,X.jsx)(`span`,{className:Cn,children:e})]}),t===void 0?null:(0,X.jsx)(`span`,{className:wn,children:t})]}),(0,X.jsx)(`section`,{id:_,"aria-labelledby":v,hidden:!h,className:o(Tn,d&&En),children:h?a:null})]})}})))()}function Z(e){return typeof e==`object`&&!!e}function kn(e){return e instanceof Error&&e.name===`AppApiError`}function An(e){return e instanceof Error&&e.name===Kn&&Array.isArray(e.issues)}function jn(e){return e===null?`unknown`:e===401||e===403?`auth`:e===404?`not_found`:e===422?`validation`:e===429?`rate_limit`:e>=500?`server`:e>=400?`client`:`unknown`}function Mn(e){return e===`rate_limit`||e===`unknown`?`warning`:`error`}function Nn(e){return!Z(e)||e instanceof Error?!1:typeof e.type==`string`||typeof e.message_key==`string`||typeof e.message==`string`||Array.isArray(e.errors)}function Pn(e){return Z(e)&&!(e instanceof Error)&&typeof e.message==`string`&&(e.stack===void 0||typeof e.stack==`string`)&&e.type===void 0&&e.message_key===void 0&&e.errors===void 0}function Fn(e,t){return{category:`client`,severity:`error`,title:e.message||t(`error-unexpected-error`),message:null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:e.stack===void 0?null:{stack:e.stack,detail:e.message},raw:e}}function In(e){if(typeof e==`string`)return e;if(Array.isArray(e))return e.filter(e=>typeof e==`string`||typeof e==`number`).join(`.`)}function Ln(e){return Array.isArray(e)?e.flatMap(e=>!Z(e)||typeof e.message!=`string`?[]:[{message:e.message,path:In(e.path),code:typeof e.code==`string`?e.code:void 0}]):[]}function Rn(e,t){if(e.code===`invalid_type`&&`expected`in e&&`received`in e)return t(`error-zod-issue.invalid_type`,{expected:String(e.expected),received:String(e.received)});if(e.code===`invalid_format`){if(`format`in e&&e.format)return t(`error-zod-issue.invalid_format`,{format:String(e.format)});if(`pattern`in e&&e.pattern)return t(`error-zod-issue.invalid_format_pattern`,{pattern:String(e.pattern)})}return e.code===`too_big`&&`maximum`in e&&`inclusive`in e?t(`error-zod-issue.too_big`,{comparator:e.inclusive?`<=`:`<`,maximum:String(e.maximum)}):e.code===`too_small`&&`minimum`in e&&`inclusive`in e?t(`error-zod-issue.too_small`,{comparator:e.inclusive?`>=`:`>`,minimum:String(e.minimum)}):e.code===`unrecognized_keys`&&`keys`in e&&Array.isArray(e.keys)?t(`error-zod-issue.unrecognized_keys`,{keys:e.keys.join(`, `)}):e.message}function zn(e){if(!Z(e))return null;let t=e.validation_error_with_cms_anchor_block_id;return Z(t)&&typeof t.block_id==`string`?t.block_id:null}function Bn(e){return Z(e)&&Xn.some(t=>t in e)}function Vn(e){return Z(e)&&typeof e.title==`string`&&typeof e.message==`string`&&(e.source===void 0||typeof e.source==`string`)}function Hn(e){return Z(e)&&e.name===Jn&&Array.isArray(e.errors)}function Un(e,t){let n=typeof e.message_key==`string`||typeof e.message_key==`object`?e.message_key:null,r=typeof e.type==`string`?e.type:null,i=typeof e.message==`string`?e.message:null,a=zn(n),o=n===`rate_limited`?`rate_limit`:n===`validation_error`||n===`course_slug_already_taken`||n===`response_validation_error`||Z(n)&&`validation_error_with_cms_anchor_block_id`in n||Bn(n)?`validation`:n===`unauthorized`||n===`chapter_not_open_yet`||n===`chapter_not_unlocked_yet`||n===`chapter_completed_and_locked`||n===`chapter_points_requirement_not_met`||n===`authentication_required_for_exam_exercise`||n===`forbidden`?`auth`:n===`not_found`?`not_found`:`client`;return{category:o,severity:Mn(o),title:i??r??t(`error-request-failed`),message:i,requestId:null,status:null,messageKey:n,type:r,code:null,retryable:o===`rate_limit`,retryAfterSeconds:null,issues:Ln(e.errors),blockId:a,technicalDetails:null,raw:e}}function Wn(e,t){let n=e.status??null,r=e.kind===`abort`?`abort`:e.kind===`network`?`network`:e.kind===`parse`?`client`:jn(n),i=zn(e.messageKey);return{category:r,severity:Mn(r),title:e.message||t(`error-request-failed`),message:e.userMessage??e.detail??null,requestId:e.requestId??null,status:n,messageKey:e.messageKey??null,type:e.type??null,code:e.code??null,retryable:n===null||n>=500||n===429,retryAfterSeconds:e.retryAfterSeconds??null,issues:e.issues??[],blockId:i,technicalDetails:{detail:e.detail??null,method:e.method??null,url:e.url??null,raw:{type:e.type??null,messageKey:e.messageKey??null,code:e.code??null,message:e.userMessage??null,status:n,issues:e.issues??[],extra:e.extra??null,body:e.body,rawText:e.rawText??null}},raw:e}}function Gn(e,t){if(kn(e))return Wn(e,t);if(Vn(e)){let t=Z(e.data)?e.data:null,n=typeof e.status==`number`?e.status:null,r=jn(n);return{category:r,severity:Mn(r),title:String(e.title),message:String(e.message),requestId:null,status:n,messageKey:null,type:null,code:null,retryable:n===null||n>=500||n===429,retryAfterSeconds:null,issues:[],blockId:t&&typeof t.block_id==`string`?t.block_id:null,technicalDetails:{detail:typeof e.source==`string`?e.source:null},raw:e}}if(Pn(e))return Fn(e,t);if(Nn(e))return Un(e,t);if(Z(e)&&e.error===`too_many_requests`)return Un({type:`rate_limit`,message_key:`rate_limited`,message:t(`error-too-many-requests`),errors:[]},t);if(Z(e)&&typeof e.error==`string`)return Un({type:`oauth_error`,message_key:`oauth_error`,message:typeof e.error_description==`string`?e.error_description:e.error,errors:[]},t);if(Hn(e)){let n=e.errors?.[0],r=n?Gn(n,t):null;return{category:r?.category??`client`,severity:r?.severity??`error`,title:(typeof e.message==`string`?e.message:null)||t(`error-multiple-errors-occurred`),message:r?.message??null,requestId:r?.requestId??null,status:r?.status??null,messageKey:r?.messageKey??null,type:r?.type??null,code:r?.code??null,retryable:!0,retryAfterSeconds:r?.retryAfterSeconds??null,issues:r?.issues??[],blockId:r?.blockId??null,technicalDetails:{detail:`AggregateError(${String(e.errors?.length??0)})`},raw:e}}if(An(e)){let n=e.issues.map(e=>({message:Rn(e,t),path:In(e.path),code:typeof e.code==`string`?e.code:void 0}));return{category:`validation`,severity:`error`,title:t(`error-message-key.response_validation_error.title`),message:null,requestId:null,status:422,messageKey:`response_validation_error`,type:`response_validation_error`,code:null,retryable:!1,retryAfterSeconds:null,issues:n,blockId:null,technicalDetails:{raw:e.issues},raw:e}}return e instanceof Error&&e.name===qn?{category:`abort`,severity:`info`,title:t(`error-request-cancelled`),message:e.message||null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:null,raw:e}:e instanceof Error?{category:e.message.toLowerCase().includes(Yn)?`timeout`:`client`,severity:`error`,title:e.message||t(`error-unexpected-error`),message:null,requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:{stack:e.stack??null,detail:e.message},raw:e}:{category:`unknown`,severity:`warning`,title:t(`error-unexpected-error`),message:typeof e==`string`?e:(()=>{try{return JSON.stringify(e)}catch{return String(e)}})(),requestId:null,status:null,messageKey:null,type:null,code:null,retryable:!0,retryAfterSeconds:null,issues:[],blockId:null,technicalDetails:null,raw:e}}var Kn,qn,Jn,Yn,Xn;function Zn(){return(Zn=t((()=>{Kn=`ZodError`,qn=`AbortError`,Jn=`AggregateError`,Yn=`timeout`,Xn=[`chapters_open_by_points_with_teacher_reviewed_exercises`,`chapter_done_requires_points_with_teacher_reviewed_exercises`,`teacher_reviewed_exercises_in_points_course`,`modules_without_chapter_unlock_points_percentage`]})))()}function Qn(e){return typeof e==`object`&&!!e}function $n(e){if(typeof e==`string`)return e?{key:e}:null;if(!Qn(e))return null;if(`database_constraint`in e){let t=e.database_constraint;return Qn(t)&&typeof t.constraint==`string`?{key:t.constraint,databaseConstraint:t.constraint}:null}let[t,n]=Object.entries(e)[0]??[];return t?{key:t,translationVariables:Qn(n)?n:void 0}:null}function er(e,t){let n={};return Array.isArray(e.exercises)&&(n.exercises=e.exercises.filter(Qn).map(e=>t(`error-metadata.exercise-in-chapter`,{name:e.exercise_name,chapterNumber:e.chapter_number,chapterName:e.chapter_name})).join(`, `)),Array.isArray(e.module_names)&&(n.modules=e.module_names.map(e=>typeof e==`string`?t(`error-metadata.named-module`,{name:e}):t(`error-metadata.default-module`)).join(`, `)),n}function tr(e,t,n,r){return e(`${t.databaseConstraint?`database-constraint-error`:`error-message-key`}.${t.databaseConstraint?t.databaseConstraint:t.key}.${n}`,{defaultValue:r,replace:t.translationVariables&&{...t.translationVariables,...er(t.translationVariables,e)}})}function nr(e,t){let n=e.issues.find(e=>typeof e.code==`string`)?.code;if(!n)return null;let r=t(`error-issue-code.${n}.message`,{defaultValue:``});return r.trim()===``?null:r}function rr(e,t){let n=$n(e.messageKey),r=n?tr(t,n,`title`,e.title):e.title,i=nr(e,t);if(i)return{title:r,message:i};if(n){let e=tr(t,n,`message`,``);if(e.trim())return{title:r,message:e}}return{title:r,message:e.message}}function ir(e){return e!==null&&e>=400&&e<500&&e!==408&&e!==429}function ar(e){return c`
     max-height: ${e};
-  `}function rr(e){if(typeof e==`string`)return e;try{return JSON.stringify(e,void 0,2)??String(e)}catch{return String(e)}}function ir(e){return e.path?`${e.path}: ${e.message}`:e.message}function ar(e){if(typeof e==`object`&&e){let t=Object.entries(e)[0];if(t&&t.length===2){let e=t[0],n=t[1];if(typeof n==`object`&&n)return`${e} (${Object.entries(n).map(([e,t])=>`${e}: ${t}`).join(`, `)})`}return t?t[0]:``}return e}function or(e){let t=[e.title];e.message&&t.push(e.message);for(let n of e.view.issues)t.push(`- ${ir(n)}`);e.view.requestId&&t.push(`${e.requestIdLabel}: ${e.view.requestId}`);for(let n of e.details)t.push(`${n.label}: ${n.value}`);typeof window<`u`&&t.push(`${e.pageLabel}: ${window.location.href}`),t.push(`${e.timeLabel}: ${new Date().toISOString()}`);for(let n of e.blocks)t.push(``,`${n.label}:`,n.text.replaceAll(`
-`,`\n${hr}`));return t.join(`
-`)}var Q,$,sr,cr,lr,ur,dr,fr,pr,mr,hr,gr,_r,vr,yr,br,xr,Sr,Cr,wr,Tr,Er,Dr,Or,kr,Ar,jr,Mr,Nr,Pr,Fr,Ir,Lr,Rr,zr,Br,Vr,Hr,Ur,Wr,Gr,Kr,qr,Jr,Yr,Xr;function Zr(){return(Zr=t((()=>{s(),he(),Q=e(n()),i(),Yn(),zt(),Ft(),an(),mn(),On(),$=L(),sr=(0,Q.createContext)(null),cr=`comfortable`,lr=`compact`,ur={assertive:`alert`,polite:`status`,off:void 0},dr={error:_e,warning:ge,info:ve},fr={comfortable:20,compact:16},pr={comfortable:`button`,compact:`link`},mr=`calc(${fr.compact}px + var(--space-3))`,hr=`  `,gr=a`
+  `}function or(e){if(typeof e==`string`)return e;try{return JSON.stringify(e,void 0,2)??String(e)}catch{return String(e)}}function sr(e){return e.path?`${e.path}: ${e.message}`:e.message}function cr(e){if(typeof e==`object`&&e){let t=Object.entries(e)[0];if(t&&t.length===2){let e=t[0],n=t[1];if(typeof n==`object`&&n)return`${e} (${Object.entries(n).map(([e,t])=>`${e}: ${t}`).join(`, `)})`}return t?t[0]:``}return e}function lr(e){let t=[e.title];e.message&&t.push(e.message);for(let n of e.view.issues)t.push(`- ${sr(n)}`);e.view.requestId&&t.push(`${e.requestIdLabel}: ${e.view.requestId}`);for(let n of e.details)t.push(`${n.label}: ${n.value}`);typeof window<`u`&&t.push(`${e.pageLabel}: ${window.location.href}`),t.push(`${e.timeLabel}: ${new Date().toISOString()}`);for(let n of e.blocks)t.push(``,`${n.label}:`,n.text.replaceAll(`
+`,`\n${vr}`));return t.join(`
+`)}var Q,$,ur,dr,fr,pr,mr,hr,gr,_r,vr,yr,br,xr,Sr,Cr,wr,Tr,Er,Dr,Or,kr,Ar,jr,Mr,Nr,Pr,Fr,Ir,Lr,Rr,zr,Br,Vr,Hr,Ur,Wr,Gr,Kr,qr,Jr,Yr,Xr,Zr,Qr,$r;function ei(){return(ei=t((()=>{s(),he(),Q=e(n()),i(),Zn(),zt(),Ft(),an(),mn(),On(),$=L(),ur=(0,Q.createContext)(null),dr=`comfortable`,fr=`compact`,pr={assertive:`alert`,polite:`status`,off:void 0},mr={error:_e,warning:ge,info:ve},hr={comfortable:20,compact:16},gr={comfortable:`button`,compact:`link`},_r=`calc(${hr.compact}px + var(--space-3))`,vr=`  `,yr=a`
   from {
     opacity: 0;
     transform: translateY(-2px);
   }
-`,_r=c`
+`,br=c`
   display: grid;
   gap: var(--space-3);
   width: 100%;
@@ -464,7 +464,7 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   font-size: var(--font-size-2);
   line-height: 1.5;
   overflow: auto;
-  animation: ${gr} var(--duration-base) var(--ease-entrance);
+  animation: ${yr} var(--duration-base) var(--ease-entrance);
 
   /* Tints and the accent edge are flattened in high contrast mode, leaving the notice unbounded. */
   @media (forced-colors: active) {
@@ -474,14 +474,14 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,vr={comfortable:c`
+`,xr={comfortable:c`
     padding: var(--space-5);
   `,compact:c`
     gap: var(--space-2);
     padding: var(--space-3-5) var(--space-4);
     border-left-width: 3px;
     font-size: var(--font-size-1);
-  `},yr={error:c`
+  `},Sr={error:c`
     border-color: var(--color-crimson-100);
     border-left-color: var(--color-crimson-700);
   `,warning:c`
@@ -490,7 +490,7 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   `,info:c`
     border-color: var(--color-blue-100);
     border-left-color: var(--color-blue-600);
-  `},br={error:c`
+  `},Cr={error:c`
     background: var(--color-crimson-50);
     border-left-color: var(--color-crimson-700);
   `,warning:c`
@@ -499,34 +499,34 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   `,info:c`
     background: var(--color-blue-50);
     border-left-color: var(--color-blue-600);
-  `},xr={error:c`
+  `},wr={error:c`
     color: var(--color-crimson-700);
   `,warning:c`
     color: var(--color-red-700);
   `,info:c`
     color: var(--color-blue-600);
-  `},Sr=c`
+  `},Tr=c`
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-`,Cr=c`
+`,Er=c`
   display: inline-flex;
   flex: none;
   padding-top: 2px;
-`,wr=c`
+`,Dr=c`
   margin: 0;
   font-size: var(--font-size-3);
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
-`,Tr=c`
+`,Or=c`
   align-items: center;
-`,Er=c`
+`,kr=c`
   padding-top: 0;
-`,Dr=c`
+`,Ar=c`
   font-size: var(--font-size-2);
   color: var(--color-gray-800);
-`,Or=c`
+`,jr=c`
   display: flex;
   align-items: center;
   gap: var(--space-2) var(--space-4);
@@ -535,44 +535,44 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
     flex-direction: column;
     align-items: flex-start;
   }
-`,kr=c`
+`,Mr=c`
   display: grid;
   flex: 1 1 auto;
   min-width: 0;
   gap: var(--space-1);
-`,Ar=c`
+`,Nr=c`
   display: grid;
-  margin-left: ${mr};
+  margin-left: ${_r};
 
   &:empty {
     display: none;
   }
-`,jr=c`
+`,Pr=c`
   gap: var(--space-1);
-`,Mr=c`
+`,Fr=c`
   gap: var(--space-2);
-`,Nr=c`
+`,Ir=c`
   flex: none;
 
   ${Lt(`xs`)} {
-    padding-left: ${mr};
+    padding-left: ${_r};
   }
-`,Pr=c`
+`,Lr=c`
   margin: 0;
   color: var(--color-gray-600);
   overflow-wrap: anywhere;
-`,Fr=c`
+`,Rr=c`
   margin: 0;
   padding-left: var(--space-4);
   display: grid;
   gap: var(--space-2);
   color: var(--color-gray-600);
-`,Ir=c`
+`,zr=c`
   margin-right: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--font-size-1);
   color: var(--color-gray-700);
-`,Lr=c`
+`,Br=c`
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -580,19 +580,19 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   border: 1px solid var(--color-clear-400);
   border-radius: var(--radius-2);
   background: var(--color-clear-50);
-`,Rr=c`
+`,Vr=c`
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
   align-items: baseline;
   gap: var(--space-3);
   margin: 0;
-`,zr=c`
+`,Hr=c`
   flex: none;
   color: var(--color-gray-500);
   font-size: var(--font-size-1);
   font-weight: 600;
-`,Br=c`
+`,Ur=c`
   min-width: 0;
   margin: 0;
   font-family: var(--font-mono);
@@ -601,35 +601,35 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   overflow-wrap: anywhere;
   /* One click grabs the whole id: it is always copied or read out whole. */
   user-select: all;
-`,Vr=c`
+`,Wr=c`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-`,Hr=c`
+`,Gr=c`
   display: grid;
   justify-items: start;
   gap: var(--space-3);
-`,Ur=c`
+`,Kr=c`
   display: contents;
-`,Wr={comfortable:Hr,compact:Vr},Gr={comfortable:Vr,compact:Ur},Kr=c`
+`,qr={comfortable:Gr,compact:Wr},Jr={comfortable:Wr,compact:Kr},Yr=c`
   color: var(--color-blue-700);
 
   &:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-offset);
   }
-`,qr=c`
+`,Xr=c`
   display: grid;
   gap: var(--space-4);
   overflow: auto;
-`,Jr=c`
+`,Zr=c`
   display: block;
   margin-bottom: var(--space-2);
   color: var(--color-gray-500);
   font-size: var(--font-size-1);
   font-weight: 500;
-`,Yr=c`
+`,Qr=c`
   margin: 0;
   padding: var(--space-3);
   border-radius: var(--radius-2);
@@ -640,4 +640,4 @@ import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./r
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-`,Xr=({error:e,context:t,severity:n,announce:i=`assertive`,headingLevel:a=2,density:s=`comfortable`,maxHeight:c,detailsMaxHeight:l,className:u,retry:d,"data-testid":f})=>{let{t:p}=r(`errors`),m=(0,Q.useMemo)(()=>Wn(e,p),[e,p]),h=(0,Q.useMemo)(()=>er(m,p),[m,p]),g=(0,Q.useMemo)(()=>{let e=m.technicalDetails,t=[];return m.status!==null&&t.push({label:p(`errorNotice.status`),value:String(m.status)}),m.retryAfterSeconds!==null&&t.push({label:p(`errorNotice.retryAfter`),value:p(`errorNotice.seconds`,{seconds:m.retryAfterSeconds})}),m.type&&t.push({label:p(`errorNotice.type`),value:m.type}),m.message&&m.message!==h.message&&t.push({label:p(`errorNotice.message`),value:m.message}),m.messageKey&&t.push({label:p(`errorNotice.messageKey`),value:ar(m.messageKey)}),m.code&&m.code!==m.type&&t.push({label:p(`errorNotice.code`),value:m.code}),e?.method&&t.push({label:p(`errorNotice.method`),value:e.method}),e?.url&&t.push({label:p(`errorNotice.url`),value:e.url}),t},[m,p,h]),_=(0,Q.useMemo)(()=>{let e=m.technicalDetails,t=[];return e?.detail&&t.push({label:p(`errorNotice.detail`),text:e.detail}),e?.stack&&t.push({label:p(`errorNotice.stackTrace`),text:e.stack}),e?.raw!==void 0&&t.push({label:p(`errorNotice.rawResponse`),text:rr(e.raw)}),t},[m,p]),v=(0,Q.useMemo)(()=>or({title:h.title,message:h.message,view:m,requestIdLabel:p(`errorNotice.requestId`),details:g,blocks:_,pageLabel:p(`errorNotice.page`),timeLabel:p(`errorNotice.time`)}),[h,m,g,_,p]),y=(0,Q.useContext)(sr),b=a===1?h.title:null;(0,Q.useLayoutEffect)(()=>{if(y!==null&&b!==null)return y(b),()=>y(null)},[y,b]);let x=d!==void 0&&!tr(m.status),S=n??m.severity,C=dr[S],ee=`h${a}`,w=h.message===h.title?null:h.message,T=s===lr,te=T&&!x&&!m.blockId,E=(0,$.jsxs)(`div`,{className:o(Sr,T&&Tr),children:[(0,$.jsx)(`span`,{className:o(Cr,xr[S],T&&Er),"aria-hidden":`true`,children:(0,$.jsx)(C,{size:fr[s]})}),(0,$.jsx)(ee,{className:o(wr,T&&Dr),children:h.title})]}),D=(0,$.jsxs)($.Fragment,{children:[t?(0,$.jsx)(`div`,{className:Pr,children:t}):null,w?(0,$.jsx)(`p`,{className:Pr,children:w}):null]}),O=(0,$.jsxs)(`div`,{className:o(Wr[s],te&&Nr),children:[x&&(0,$.jsx)(Pt,{type:`button`,variant:`secondary`,size:`small`,onPress:d,children:p(`errorNotice.retry`)}),(0,$.jsxs)(`div`,{className:Gr[s],children:[(0,$.jsx)(rn,{value:v,label:p(`errorNotice.copyReport`),appearance:pr[s],children:p(`errorNotice.copyReport`)}),m.blockId?(0,$.jsx)(`a`,{className:Kr,href:`#${m.blockId}`,children:p(`go-to-error`)}):null]})]}),k=(0,$.jsxs)($.Fragment,{children:[m.issues.length>0?(0,$.jsx)(`ul`,{className:Fr,children:m.issues.map((e,t)=>(0,$.jsxs)(`li`,{children:[e.path?(0,$.jsx)(`code`,{className:Ir,children:e.path}):null,e.message]},`${e.path??e.code??``}-${t}`))}):null,m.requestId?(0,$.jsx)(`div`,{className:Lr,children:(0,$.jsxs)(`dl`,{className:Rr,children:[(0,$.jsx)(`dt`,{className:zr,children:p(`errorNotice.requestId`)}),(0,$.jsx)(`dd`,{className:Br,"data-mask-over-this-in-system-tests":`true`,children:m.requestId})]})}):null,!te&&O,g.length>0||_.length>0?(0,$.jsx)(Dn,{title:p(`errorNotice.technicalDetails`),children:(0,$.jsxs)(`div`,{className:o(qr,l===void 0?void 0:nr(l)),children:[g.length>0?(0,$.jsx)(pn,{items:g}):null,_.map(e=>(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`span`,{className:Jr,children:e.label}),(0,$.jsx)(`pre`,{className:Yr,children:e.text})]},e.label))]})}):null]});return(0,$.jsx)(`div`,{className:o(_r,vr[s],br[S],T&&yr[S],c===void 0?void 0:nr(c),u),role:ur[i],"data-testid":f,children:T?(0,$.jsxs)($.Fragment,{children:[(0,$.jsxs)(`div`,{className:Or,children:[(0,$.jsxs)(`div`,{className:kr,children:[E,(0,$.jsx)(`div`,{className:o(Ar,jr),children:D})]}),te&&O]}),(0,$.jsx)(`div`,{className:o(Ar,Mr),children:k})]}):(0,$.jsxs)($.Fragment,{children:[E,D,k]})})}})))()}export{qe as A,xe as B,at as C,Xe as D,ot as E,Re as F,U as I,De as L,Ke as M,He as N,Ze as O,Ge as P,Le as R,tt as S,$e as T,Ft as _,Dn as a,rt as b,mn as c,Bt as d,Ut as f,Pt as g,zt as h,Zr as i,Je as j,Ye as k,rn as l,Lt as m,lr as n,On as o,It as p,Xr as r,pn as s,cr as t,an as u,Mt as v,Tt as w,it as x,Et as y,ye as z};
+`,$r=({error:e,context:t,severity:n,announce:i=`assertive`,headingLevel:a=2,density:s=`comfortable`,maxHeight:c,detailsMaxHeight:l,className:u,retry:d,"data-testid":f})=>{let{t:p}=r(`errors`),m=(0,Q.useMemo)(()=>Gn(e,p),[e,p]),h=(0,Q.useMemo)(()=>rr(m,p),[m,p]),g=(0,Q.useMemo)(()=>{let e=m.technicalDetails,t=[];return m.status!==null&&t.push({label:p(`errorNotice.status`),value:String(m.status)}),m.retryAfterSeconds!==null&&t.push({label:p(`errorNotice.retryAfter`),value:p(`errorNotice.seconds`,{seconds:m.retryAfterSeconds})}),m.type&&t.push({label:p(`errorNotice.type`),value:m.type}),m.message&&m.message!==h.message&&t.push({label:p(`errorNotice.message`),value:m.message}),m.messageKey&&t.push({label:p(`errorNotice.messageKey`),value:cr(m.messageKey)}),m.code&&m.code!==m.type&&t.push({label:p(`errorNotice.code`),value:m.code}),e?.method&&t.push({label:p(`errorNotice.method`),value:e.method}),e?.url&&t.push({label:p(`errorNotice.url`),value:e.url}),t},[m,p,h]),_=(0,Q.useMemo)(()=>{let e=m.technicalDetails,t=[];return e?.detail&&t.push({label:p(`errorNotice.detail`),text:e.detail}),e?.stack&&t.push({label:p(`errorNotice.stackTrace`),text:e.stack}),e?.raw!==void 0&&t.push({label:p(`errorNotice.rawResponse`),text:or(e.raw)}),t},[m,p]),v=(0,Q.useMemo)(()=>lr({title:h.title,message:h.message,view:m,requestIdLabel:p(`errorNotice.requestId`),details:g,blocks:_,pageLabel:p(`errorNotice.page`),timeLabel:p(`errorNotice.time`)}),[h,m,g,_,p]),y=(0,Q.useContext)(ur),b=a===1?h.title:null;(0,Q.useLayoutEffect)(()=>{if(y!==null&&b!==null)return y(b),()=>y(null)},[y,b]);let x=d!==void 0&&!ir(m.status),S=n??m.severity,C=mr[S],ee=`h${a}`,w=h.message===h.title?null:h.message,T=s===fr,te=T&&!x&&!m.blockId,E=(0,$.jsxs)(`div`,{className:o(Tr,T&&Or),children:[(0,$.jsx)(`span`,{className:o(Er,wr[S],T&&kr),"aria-hidden":`true`,children:(0,$.jsx)(C,{size:hr[s]})}),(0,$.jsx)(ee,{className:o(Dr,T&&Ar),children:h.title})]}),D=(0,$.jsxs)($.Fragment,{children:[t?(0,$.jsx)(`div`,{className:Lr,children:t}):null,w?(0,$.jsx)(`p`,{className:Lr,children:w}):null]}),O=(0,$.jsxs)(`div`,{className:o(qr[s],te&&Ir),children:[x&&(0,$.jsx)(Pt,{type:`button`,variant:`secondary`,size:`small`,onPress:d,children:p(`errorNotice.retry`)}),(0,$.jsxs)(`div`,{className:Jr[s],children:[(0,$.jsx)(rn,{value:v,label:p(`errorNotice.copyReport`),appearance:gr[s],children:p(`errorNotice.copyReport`)}),m.blockId?(0,$.jsx)(`a`,{className:Yr,href:`#${m.blockId}`,children:p(`go-to-error`)}):null]})]}),k=(0,$.jsxs)($.Fragment,{children:[m.issues.length>0?(0,$.jsx)(`ul`,{className:Rr,children:m.issues.map((e,t)=>(0,$.jsxs)(`li`,{children:[e.path?(0,$.jsx)(`code`,{className:zr,children:e.path}):null,e.message]},`${e.path??e.code??``}-${t}`))}):null,m.requestId?(0,$.jsx)(`div`,{className:Br,children:(0,$.jsxs)(`dl`,{className:Vr,children:[(0,$.jsx)(`dt`,{className:Hr,children:p(`errorNotice.requestId`)}),(0,$.jsx)(`dd`,{className:Ur,"data-mask-over-this-in-system-tests":`true`,children:m.requestId})]})}):null,!te&&O,g.length>0||_.length>0?(0,$.jsx)(Dn,{title:p(`errorNotice.technicalDetails`),children:(0,$.jsxs)(`div`,{className:o(Xr,l===void 0?void 0:ar(l)),children:[g.length>0?(0,$.jsx)(pn,{items:g}):null,_.map(e=>(0,$.jsxs)(`div`,{children:[(0,$.jsx)(`span`,{className:Zr,children:e.label}),(0,$.jsx)(`pre`,{className:Qr,children:e.text})]},e.label))]})}):null]});return(0,$.jsx)(`div`,{className:o(br,xr[s],Cr[S],T&&Sr[S],c===void 0?void 0:ar(c),u),role:pr[i],"data-testid":f,children:T?(0,$.jsxs)($.Fragment,{children:[(0,$.jsxs)(`div`,{className:jr,children:[(0,$.jsxs)(`div`,{className:Mr,children:[E,(0,$.jsx)(`div`,{className:o(Nr,Pr),children:D})]}),te&&O]}),(0,$.jsx)(`div`,{className:o(Nr,Fr),children:k})]}):(0,$.jsxs)($.Fragment,{children:[E,D,k]})})}})))()}export{qe as A,xe as B,at as C,Xe as D,ot as E,Re as F,U as I,De as L,Ke as M,He as N,Ze as O,Ge as P,Le as R,tt as S,$e as T,Ft as _,Dn as a,rt as b,mn as c,Bt as d,Ut as f,Pt as g,zt as h,ei as i,Je as j,Ye as k,rn as l,Lt as m,fr as n,On as o,It as p,$r as r,pn as s,dr as t,an as u,Mt as v,Tt as w,it as x,Et as y,ye as z};
