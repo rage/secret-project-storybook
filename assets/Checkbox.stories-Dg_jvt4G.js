@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{r as t,t as n}from"./emotion-css.esm-D2eg9Mn3.js";import{t as r}from"./jsx-runtime-MKhVqBIO.js";import{et as i,n as a,nt as o,rt as s}from"./iframe-DBNkC1Yk.js";function c({defaultChecked:e=!1,...t}){let{control:n}=s({defaultValues:{accepted:e}});return(0,l.jsx)(i,{name:`accepted`,control:n,...t})}var l,u,d,f,p,m,h,g;function _(){return(_=e((()=>{t(),o(),a(),l=r(),u=n`
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{r as t,t as n}from"./emotion-css.esm-D2eg9Mn3.js";import{t as r}from"./jsx-runtime-MKhVqBIO.js";import{et as i,n as a,nt as o,rt as s}from"./iframe-CGJYA0Dy.js";function c({defaultChecked:e=!1,...t}){let{control:n}=s({defaultValues:{accepted:e}});return(0,l.jsx)(i,{name:`accepted`,control:n,...t})}var l,u,d,f,p,m,h,g;function _(){return(_=e((()=>{t(),o(),a(),l=r(),u=n`
   display: grid;
   gap: 16px;
 `,d=n`
